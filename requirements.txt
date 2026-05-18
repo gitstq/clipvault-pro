@@ -1,0 +1,9 @@
+# Core dependencies
+pyperclip>=1.8.0
+
+# Optional dependencies for enhanced features
+rich>=13.0.0  # For beautiful TUI
+
+# Development dependencies
+pytest>=7.0.0
+pytest-cov>=4.0.0

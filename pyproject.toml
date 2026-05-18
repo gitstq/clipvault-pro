@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipvault"
+version = "1.0.0"
+description = "📋 Lightweight Terminal Clipboard History Intelligent Manager"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "ClipVault Team", email = "clipvault@example.com"}
+]
+keywords = ["clipboard", "history", "manager", "terminal", "cli", "tui"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "pyperclip>=1.8.0",
+]
+
+[project.optional-dependencies]
+tui = ["rich>=13.0.0"]
+dev = ["pytest>=7.0.0", "pytest-cov>=4.0.0"]
+
+[project.scripts]
+clipvault = "clipvault.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/clipvault"
+Repository = "https://github.com/gitstq/clipvault"
+Issues = "https://github.com/gitstq/clipvault/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["clipvault*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.coverage.run]
+source = ["clipvault"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
